@@ -1,62 +1,108 @@
-# =========================================================
-# TCGA-ClinOmics (Project-specific)
-# Goal: DO NOT push datasets / raw TCGA downloads
-#       DO push outputs/ figures + small processed tables
-# =========================================================
+# ============================================================
+# TCGA-ClinOmics .gitignore
+# - Keep code, configs, outputs, runs
+# - Ignore raw datasets + large downloads
+# ============================================================
 
 # -----------------------------
-# OS
+# OS / MISC
 # -----------------------------
 .DS_Store
 Thumbs.db
+desktop.ini
+*.swp
+*.swo
 
 # -----------------------------
-# Python
+# Python bytecode / caches
 # -----------------------------
 __pycache__/
 *.py[codz]
-*.pyo
-*.pyd
-*.egg-info/
-*.log
+*$py.class
 .pytest_cache/
 .mypy_cache/
 .ruff_cache/
+.cache/
+.ipynb_checkpoints/
 
-# Virtual envs
+# -----------------------------
+# Virtual environments
+# -----------------------------
 .venv/
 venv/
 env/
 ENV/
-.conda/
-conda/
-*.conda
-
-# Jupyter
-.ipynb_checkpoints/
+conda-meta/
+# (If you use conda env folders locally)
+.env/
 
 # -----------------------------
-# R / RStudio
+# Build / dist
+# -----------------------------
+build/
+dist/
+*.egg-info/
+.eggs/
+wheels/
+pip-wheel-metadata/
+
+# -----------------------------
+# Logs
+# -----------------------------
+*.log
+
+# -----------------------------
+# IDEs / Editors
+# -----------------------------
+.vscode/
+.idea/
+*.code-workspace
+
+# -----------------------------
+# R: history / session artifacts
 # -----------------------------
 .Rhistory
+.Rapp.history
 .RData
 .Ruserdata
 .Rproj.user/
 *.Rproj
 
-# Renviron / secrets
-.Renviron
-.Rprofile
+# -----------------------------
+# Jupyter / notebooks (optional)
+# -----------------------------
+# If you want to keep notebooks, comment these out
+# notebooks/
+# *.ipynb
 
-# -----------------------------
-# TCGA / BIOINF DATA (DO NOT TRACK)
-# -----------------------------
-# Raw downloads + large artifacts
+# ============================================================
+# BIG DATA / TCGA / GDC DOWNLOADS (DO NOT COMMIT)
+# ============================================================
+
+# Raw / interim data folders
 data/raw/
 data/interim/
 data/external/
+data/tmp/
 
-# Common large download formats
+# GDC download cache directories commonly created by TCGAbiolinks/GDC tools
+GDCdata/
+gdc/
+gdc-client/
+**/GDCdata/
+
+# Large TCGA/omics file types
+*.rds
+*.Rds
+*.RData
+*.h5
+*.hdf5
+*.loom
+*.mtx
+*.parquet
+*.feather
+
+# Compressed archives / big downloads
 *.tar
 *.tar.gz
 *.tgz
@@ -64,44 +110,30 @@ data/external/
 *.zip
 *.7z
 
-# Large genomics matrices / serialized objects
-*.rds
-*.RDS
-*.h5
-*.hdf5
-*.loom
-*.mtx
-*.npz
-*.npy
-*.parquet
-*.feather
+# If you ever export full matrices
+*.tsv
+*.tsv.gz
+*.csv.gz
 
-# GDC / TCGAbiolinks download folders (extra safety)
-GDCdata/
-gdc-client/
-**/GDCdata/
-**/gdc-client/
+# ============================================================
+# KEEP processed artifacts (small + reproducible)
+# ============================================================
 
-# -----------------------------
-# PROCESSED DATA (KEEP SMALL TABLES)
-# -----------------------------
-# Default: keep processed CSVs for reproducibility
-# (If yours get large, we can ignore by default and whitelist specific files.)
 !data/processed/
 !data/processed/**/*.csv
 !data/processed/**/*.tsv
 !data/processed/**/*.txt
 !data/processed/**/*.md
 
-# Optional: if you want to ignore all processed except specific ones, use:
-# data/processed/*
-# !data/processed/brca_hallmark_ssgsea_scores.csv
-# !data/processed/brca_pam50_labels.csv
+# (Optional) if you store small metadata in raw, keep it:
+!data/raw/**/*.md
+!data/raw/**/*.txt
 
-# -----------------------------
-# OUTPUTS (PUSH FIGURES)
-# -----------------------------
-# Keep images and plots for README / reporting
+# ============================================================
+# OUTPUTS + RUNS (WE DO WANT THESE IN GIT)
+# ============================================================
+
+# Ensure these folders are tracked
 !outputs/
 !outputs/**/*.png
 !outputs/**/*.jpg
@@ -110,36 +142,20 @@ gdc-client/
 !outputs/**/*.pdf
 !outputs/**/*.csv
 
-# If you generate huge outputs, ignore everything else under outputs by default:
-outputs/**
-!outputs/**/*.png
-!outputs/**/*.jpg
-!outputs/**/*.jpeg
-!outputs/**/*.svg
-!outputs/**/*.pdf
-!outputs/**/*.csv
-
-# -----------------------------
-# RUNS / MODELS (OPTIONAL)
-# -----------------------------
-# If you want to keep saved sklearn/lifelines models, allow joblib but block huge ones.
-# If you want to NOT push any models, just ignore runs/ entirely.
-# runs/
 !runs/
-!runs/**/*.txt
-!runs/**/*.md
-!runs/**/*.csv
 !runs/**/*.joblib
+!runs/**/*.pkl
+!runs/**/*.json
+!runs/**/*.txt
+!runs/**/*.csv
 
-# (If you save big torch models later)
-*.pth
-*.pt
-*.ckpt
-*.onnx
-*.safetensors
-
-# -----------------------------
-# Editors
-# -----------------------------
-.vscode/
-.idea/
+# ============================================================
+# Secrets (never commit)
+# ============================================================
+.envrc
+*.key
+*.pem
+*.p12
+*.pfx
+secrets/
+credentials/

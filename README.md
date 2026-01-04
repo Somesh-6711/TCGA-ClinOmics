@@ -103,47 +103,53 @@ Metric: C-index ≈ 0.774 (your run)
 <p align="center"> <img src="outputs/tcga_km_high_low_risk.png" width="650"> </p> <p align="center"><i>Kaplan–Meier survival curve stratified by Cox risk score (high vs low risk).</i></p>
 Interpretation
 
-### A) Pathways Driving Risk (HR + 95% CI)
 
-We export two ranked tables:
+### A) Pathways driving risk (HR + 95% CI)
+
+We export ranked tables:
 
 outputs/cox_top_risk_pathways.csv (HR > 1 increases risk)
 
 outputs/cox_top_protective_pathways.csv (HR < 1 protective)
 
-These tables include:
-
-HR (hazard ratio)
-
-95% CI
-
-p-value
-
-Cox coefficient
-
-## B) Volcano Plot (coef vs -log10(p))
-<p align="center"> <img src="outputs/cox_volcano.png" width="650"> </p> <p align="center"><i>Cox volcano plot showing pathway coefficients and significance.</i></p>
-
-## C) PCA / UMAP Visualizations
-PCA colored by subtype
-<p align="center"> <img src="outputs/pca_by_pam50.png" width="650"> </p>
-
-UMAP colored by subtype
-<p align="center"> <img src="outputs/umap_by_pam50.png" width="650"> </p>
-
-PCA colored by risk group
-<p align="center"> <img src="outputs/pca_by_risk_group.png" width="650"> </p>
-
-UMAP colored by risk group
-<p align="center"> <img src="outputs/umap_by_risk_group.png" width="650"> </p>
+Each table includes: HR, 95% CI, p-value, Cox coefficient.
 
 
-### D) PAM50 vs Risk (does subtype correlate with predicted risk?)
-<p align="center"> <img src="outputs/risk_by_pam50_boxplot.png" width="650"> </p> <p align="center"><i>Distribution of Cox risk scores across PAM50 subtypes.</i></p>
+### B) Volcano plot (coef vs -log10(p))
+<p align="center"> <img src="outputs/cox_volcano.png" width="760"> </p> <p align="center"><i>Cox volcano plot showing pathway coefficients and significance.</i></p>
 
+### C) Forest plot (Top 20 pathways)
+<p align="center"> <img src="outputs/cox_forest_top20.png" width="760"> </p> <p align="center"><i>Forest plot for top pathways with hazard ratios and 95% confidence intervals.</i></p>
 
-### E) Kaplan–Meier by PAM50
-<p align="center"> <img src="outputs/km_by_pam50.png" width="650"> </p> <p align="center"><i>Kaplan–Meier curves by PAM50 subtype (descriptive survival visualization).</i></p>
+### D) PCA / UMAP visualizations
+
+PCA colored by PAM50
+
+<p align="center"> <img src="outputs/pca_by_pam50.png" width="760"> </p>
+
+UMAP colored by PAM50
+
+<p align="center"> <img src="outputs/umap_by_pam50.png" width="760"> </p>
+
+PCA colored by Cox risk group
+
+<p align="center"> <img src="outputs/pca_by_risk_group.png" width="760"> </p>
+
+UMAP colored by Cox risk group
+
+<p align="center"> <img src="outputs/umap_by_risk_group.png" width="760"> </p>
+
+### E) Does subtype correlate with predicted risk?
+<p align="center"> <img src="outputs/risk_by_pam50_boxplot.png" width="760"> </p> <p align="center"><i>Distribution of Cox risk scores across PAM50 subtypes.</i></p>
+
+### F) Kaplan–Meier by PAM50 (descriptive)
+<p align="center"> <img src="outputs/km_by_pam50.png" width="760"> </p> <p align="center"><i>Kaplan–Meier curves by PAM50 subtype.</i></p>
+
+### G) Risk stratification within subtype (extra)
+
+These show whether the Cox risk score still separates survival inside a given PAM50 group:
+
+<p align="center"> <img src="outputs/km_risk_within_pam50_Basal.png" width="760"> </p> <p align="center"> <img src="outputs/km_risk_within_pam50_LumA.png" width="760"> </p> <p align="center"> <img src="outputs/km_risk_within_pam50_LumB.png" width="760"> </p>
 
 ## Notes on Reproducibility
 
