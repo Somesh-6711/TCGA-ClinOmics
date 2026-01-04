@@ -1,0 +1,11 @@
+name: TCGA
+channels:
+  - conda-forge
+dependencies:
+  - python=3.11
+  - pip
+  - r-base=4.3
+  - r-irkernel
+  - r-essentials
+  - pip:
+      - -r requirements.txt
